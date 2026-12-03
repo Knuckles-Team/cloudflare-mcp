@@ -23,14 +23,18 @@ CREDENTIAL = "env://CLOUDFLARE_TOKEN"
 
 
 def build_upstreams() -> tuple[UpstreamDecl, ...]:
-    """The upstream declaration, or none while the URL setting is unset."""
+    """The upstream declaration; disabled while the URL setting is unset.
+
+    The SDK serves the namespace registry tools only for a connector that declares an
+    upstream, so the declaration is always present. Without a URL it is disabled: no
+    upstream is contacted and activating the namespace refuses with ``UPSTREAM_DISABLED``.
+    """
     url = setting(URL_SETTING, "")
-    if not url:
-        return ()
     return (
         UpstreamDecl(
             name=NAMESPACE,
             kind="http",
+            enabled=bool(url),
             url=url,
             credential=CREDENTIAL,
             tls_profile=setting(TLS_PROFILE_SETTING, "") or None,
