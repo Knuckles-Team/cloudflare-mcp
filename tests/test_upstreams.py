@@ -7,7 +7,8 @@ from cloudflare_mcp import upstreams
 
 def test_upstream_declared_without_host(monkeypatch):
     monkeypatch.delenv(upstreams.URL_SETTING, raising=False)
-    assert importlib.reload(upstreams).UPSTREAMS == ()
+    (unset,) = importlib.reload(upstreams).UPSTREAMS
+    assert not unset.enabled and not unset.url
     monkeypatch.setenv(upstreams.URL_SETTING, "https://upstream.invalid/mcp")
     (decl,) = importlib.reload(upstreams).UPSTREAMS
     assert decl.name == upstreams.NAMESPACE
