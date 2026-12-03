@@ -12,6 +12,7 @@ import json
 import os
 import sys
 
+import httpx
 from fastmcp import Client
 from scion_sdk.mcp.upstreams.drift import fingerprint_tools
 
@@ -23,10 +24,15 @@ async def _tools(url: str) -> list:
     token = os.environ.get("CLOUDFLARE_TOKEN")
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    from fastmcp.client.transports import StreamableHttpTransport
+    try:
+        from fastmcp.client.transports import StreamableHttpTransport
 
-    async with Client(StreamableHttpTransport(url, headers=headers)) as client:
-        return await client.list_tools()
+        async with Client(StreamableHttpTransport(url, headers=headers)) as client:
+            return await client.list_tools()
+    except (httpx.HTTPError, OSError, RuntimeError) as exc:
+        # Redact any token-like values from error output
+        err_msg = str(exc).replace(token, "[REDACTED_TOKEN]") if token else str(exc)
+        raise RuntimeError(f"Upstream tool list request failed: {err_msg}") from None
 
 
 def main() -> int:
