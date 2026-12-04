@@ -14,8 +14,10 @@ import logging
 import os
 from typing import Any
 
+from fastmcp.exceptions import ToolError
 from fastmcp.server.middleware import Middleware, MiddlewareContext
 from fastmcp.tools import ToolResult
+from mcp.shared.exceptions import MCPError
 from scion_sdk.config import setting
 from scion_sdk.mcp.confirmation import ctx_confirm_destructive
 
@@ -97,6 +99,10 @@ def _redacted(arguments: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+#: What a provider call may raise; anything else is a defect and propagates.
+UPSTREAM_FAILURES = (ToolError, MCPError, RuntimeError, ValueError, OSError)
+
+
 def _failure_code(error: Exception) -> str:
     text = str(error).lower()
     if "429" in text or "rate limit" in text:
@@ -143,11 +149,11 @@ class GovernanceMiddleware(Middleware):
             if snapshot is not None:
                 try:
                     old_value = await snapshot(arguments)
-                except Exception:
+                except UPSTREAM_FAILURES:
                     old_value = None
         try:
             result = await call_next(context)
-        except Exception as error:
+        except UPSTREAM_FAILURES as error:
             return _refusal(_failure_code(error), type(error).__name__)
         if write:
             caller = getattr(context.fastmcp_context, "client_id", None)
@@ -158,14 +164,12 @@ class GovernanceMiddleware(Middleware):
                 "approval": approval,
             }
             audit_fields = getattr(tool, "audit_fields", None)
-            if audit_fields is not None and getattr(tool, "op", None) is not None:
-                if tool.op.audit is not None:
-                    new_value = getattr(result, "structured_content", None) or {}
-                    record.update(
-                        await audit_fields(
-                            arguments, (old_value, new_value.get("result"))
-                        )
-                    )
+            op = getattr(tool, "op", None)
+            if audit_fields is not None and op is not None and op.audit is not None:
+                new_value = getattr(result, "structured_content", None) or {}
+                record.update(
+                    await audit_fields(arguments, (old_value, new_value.get("result")))
+                )
             AUDIT.info(json.dumps(record, sort_keys=True, default=str))
         return result
 
