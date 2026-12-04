@@ -15,7 +15,7 @@ from __future__ import annotations
 import json
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, ClassVar
 
 from fastmcp.server.dependencies import get_context
 from fastmcp.tools import Tool, ToolResult
@@ -821,7 +821,14 @@ def _ops() -> tuple[Op, ...]:
             f"update_{kind}_rule",
             f"Update a {noun}.",
             {**rp, "rule_id": RULE},
-            ("zone_id", "ruleset_id", "rule_id", "expression", "rule_action", "description"),
+            (
+                "zone_id",
+                "ruleset_id",
+                "rule_id",
+                "expression",
+                "rule_action",
+                "description",
+            ),
             _send(
                 "PATCH",
                 rs + "/{ruleset_id}/rules/{rule_id}",
@@ -954,7 +961,7 @@ def _parse(result: ToolResult) -> Any:
 class FacadeTool(Tool):
     """One typed operation served as ``cloudflare_<name>``."""
 
-    model_config = {"arbitrary_types_allowed": True}
+    model_config: ClassVar[dict[str, Any]] = {"arbitrary_types_allowed": True}
     op: Any = Field(default=None, exclude=True)
 
     async def _upstream(self, plan: Plan, account_id: str | None = None) -> Any:

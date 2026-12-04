@@ -13,7 +13,7 @@ import json
 import logging
 import re
 import socket
-from typing import Any
+from typing import Any, Self
 
 from fastmcp import Client, FastMCP
 
@@ -21,7 +21,7 @@ ZONE = "zone-1"
 ACCOUNT = "acct-1"
 #: The arbora approval reference a served destructive call carries.
 APPROVED = {"arbora/approval_ref": "approval:1"}
-REQUEST = re.compile(r"cloudflare\.request\((\{.*\})\)\s*$", re.S)
+REQUEST = re.compile(r"cloudflare\.request\((\{.*\})\)\s*$", re.DOTALL)
 
 
 def envelope(result: Any, success: bool = True) -> dict[str, Any]:
@@ -235,7 +235,7 @@ class AuditLog(logging.Handler):
     def records(self) -> list[dict[str, Any]]:
         return [json.loads(line) for line in self.lines]
 
-    def __enter__(self) -> AuditLog:
+    def __enter__(self) -> Self:
         audit = logging.getLogger("cloudflare_mcp.audit")
         self._level = audit.level
         audit.setLevel(logging.INFO)

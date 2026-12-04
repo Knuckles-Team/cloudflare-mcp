@@ -1,6 +1,7 @@
 """The declared upstream surface lists the provider's published tools (CONN-CLOUDFLARE-MCP-R016)."""
 
 import pytest
+
 from cloudflare_mcp.connector_contracts import CONTRACTS, LINKS, UPSTREAM_TOOLS
 from cloudflare_mcp.facades import FACADE_TOOLS
 from cloudflare_mcp.mail_auth import MAIL_AUTH_OPS

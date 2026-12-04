@@ -52,7 +52,9 @@ def test_rule_writes_validate_expression_and_audit_old_and_new(monkeypatch):
                 )
             ),
             "no action": payload(
-                await call(client, "edge_create_firewall_rule", {**RULE, "rule_action": ""})
+                await call(
+                    client, "edge_create_firewall_rule", {**RULE, "rule_action": ""}
+                )
             ),
             "no description": payload(
                 await call(

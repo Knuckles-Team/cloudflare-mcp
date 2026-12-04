@@ -4,6 +4,7 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
+
 from cloudflare_mcp import governance
 from cloudflare_mcp.upstreams import NAMESPACE
 
@@ -101,8 +102,9 @@ def test_foreign_scope_refused_before_upstream(monkeypatch):
 
 @pytest.mark.spec("CONN-CLOUDFLARE-MCP-R021")
 def test_edge_write_tools_use_the_shared_guards_and_account_scope(monkeypatch):
-    from cloudflare_mcp.facades import OPS
     from edge_fixture import ACCOUNT, ZONE, FakeCloudflare, call_sync, payload
+
+    from cloudflare_mcp.facades import OPS
 
     assert "account_id" in governance.SCOPE_ARGUMENTS
     writes = [op for op in OPS if governance.is_write(op.tool)]

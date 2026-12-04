@@ -147,28 +147,46 @@ CONTRACTS = (
                 (),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_zone",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_zone_settings",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
@@ -180,56 +198,107 @@ CONTRACTS = (
         (
             ToolStep(
                 "edge_list_dns_records",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_dns_record",
-                ("zone_id", "record_id", ),
+                (
+                    "zone_id",
+                    "record_id",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_create_dns_record",
-                ("zone_id", "type", "name", "content", ),
+                (
+                    "zone_id",
+                    "type",
+                    "name",
+                    "content",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("RECORD_TYPE_NOT_PROXIABLE", "the record type cannot be proxied"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "RECORD_TYPE_NOT_PROXIABLE", "the record type cannot be proxied"
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_update_dns_record",
-                ("zone_id", "record_id", "type", "name", "content", ),
+                (
+                    "zone_id",
+                    "record_id",
+                    "type",
+                    "name",
+                    "content",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("RECORD_TYPE_NOT_PROXIABLE", "the record type cannot be proxied"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "RECORD_TYPE_NOT_PROXIABLE", "the record type cannot be proxied"
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_delete_dns_record",
-                ("zone_id", "record_id", ),
+                (
+                    "zone_id",
+                    "record_id",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
@@ -241,22 +310,37 @@ CONTRACTS = (
         (
             ToolStep(
                 "edge_get_tls_mode",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_set_tls_mode",
-                ("zone_id", "mode", ),
+                (
+                    "zone_id",
+                    "mode",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
@@ -268,108 +352,186 @@ CONTRACTS = (
         (
             ToolStep(
                 "edge_get_email_routing",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_enable_email_routing",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_disable_email_routing",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_list_email_routing_rules",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_create_email_routing_rule",
-                ("zone_id", "matchers", "actions", ),
+                (
+                    "zone_id",
+                    "matchers",
+                    "actions",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_update_email_routing_rule",
-                ("zone_id", "rule_id", "matchers", "actions", ),
+                (
+                    "zone_id",
+                    "rule_id",
+                    "matchers",
+                    "actions",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_delete_email_routing_rule",
-                ("zone_id", "rule_id", ),
+                (
+                    "zone_id",
+                    "rule_id",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_list_email_routing_destinations",
-                ("account_id", ),
+                ("account_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_create_email_routing_destination",
-                ("account_id", "email", ),
+                (
+                    "account_id",
+                    "email",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_delete_email_routing_destination",
-                ("account_id", "address_id", ),
+                (
+                    "account_id",
+                    "address_id",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
@@ -381,53 +543,99 @@ CONTRACTS = (
         (
             ToolStep(
                 "edge_list_tunnels",
-                ("account_id", ),
+                ("account_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_tunnel",
-                ("account_id", "tunnel_id", ),
+                (
+                    "account_id",
+                    "tunnel_id",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_tunnel_ingress",
-                ("account_id", "tunnel_id", ),
+                (
+                    "account_id",
+                    "tunnel_id",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_replace_tunnel_ingress",
-                ("account_id", "tunnel_id", "ingress", ),
+                (
+                    "account_id",
+                    "tunnel_id",
+                    "ingress",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("INGRESS_INVALID", "the ingress is not valid or names a zone outside the allow list"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "INGRESS_INVALID",
+                        "the ingress is not valid or names a zone outside the allow list",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_list_tunnel_connections",
-                ("account_id", "tunnel_id", ),
+                (
+                    "account_id",
+                    "tunnel_id",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
@@ -439,123 +647,246 @@ CONTRACTS = (
         (
             ToolStep(
                 "edge_list_access_applications",
-                ("account_id", ),
+                ("account_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_access_application",
-                ("account_id", "app_id", ),
+                (
+                    "account_id",
+                    "app_id",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_create_access_application",
-                ("account_id", "name", "domain", "policies", ),
+                (
+                    "account_id",
+                    "name",
+                    "domain",
+                    "policies",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("APPLICATION_WITHOUT_POLICY", "an application needs a policy"),
-                    Refusal("POLICY_OPEN_TO_EVERYONE", "a policy that includes everyone needs a condition"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "APPLICATION_WITHOUT_POLICY", "an application needs a policy"
+                    ),
+                    Refusal(
+                        "POLICY_OPEN_TO_EVERYONE",
+                        "a policy that includes everyone needs a condition",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_update_access_application",
-                ("account_id", "app_id", "name", "domain", "policies", ),
+                (
+                    "account_id",
+                    "app_id",
+                    "name",
+                    "domain",
+                    "policies",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("APPLICATION_WITHOUT_POLICY", "an application needs a policy"),
-                    Refusal("POLICY_OPEN_TO_EVERYONE", "a policy that includes everyone needs a condition"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "APPLICATION_WITHOUT_POLICY", "an application needs a policy"
+                    ),
+                    Refusal(
+                        "POLICY_OPEN_TO_EVERYONE",
+                        "a policy that includes everyone needs a condition",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_delete_access_application",
-                ("account_id", "app_id", ),
+                (
+                    "account_id",
+                    "app_id",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_list_access_policies",
-                ("account_id", "app_id", ),
+                (
+                    "account_id",
+                    "app_id",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_access_policy",
-                ("account_id", "app_id", "policy_id", ),
+                (
+                    "account_id",
+                    "app_id",
+                    "policy_id",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_create_access_policy",
-                ("account_id", "app_id", "name", "decision", "include", ),
+                (
+                    "account_id",
+                    "app_id",
+                    "name",
+                    "decision",
+                    "include",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("POLICY_OPEN_TO_EVERYONE", "a policy that includes everyone needs a condition"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "POLICY_OPEN_TO_EVERYONE",
+                        "a policy that includes everyone needs a condition",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_update_access_policy",
-                ("account_id", "app_id", "policy_id", "name", "decision", "include", ),
+                (
+                    "account_id",
+                    "app_id",
+                    "policy_id",
+                    "name",
+                    "decision",
+                    "include",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("POLICY_OPEN_TO_EVERYONE", "a policy that includes everyone needs a condition"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "POLICY_OPEN_TO_EVERYONE",
+                        "a policy that includes everyone needs a condition",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_delete_access_policy",
-                ("account_id", "app_id", "policy_id", ),
+                (
+                    "account_id",
+                    "app_id",
+                    "policy_id",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_list_access_service_tokens",
-                ("account_id", ),
+                ("account_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
@@ -567,125 +898,257 @@ CONTRACTS = (
         (
             ToolStep(
                 "edge_list_rulesets",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_list_firewall_rules",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_firewall_rule",
-                ("zone_id", "ruleset_id", "rule_id", ),
+                (
+                    "zone_id",
+                    "ruleset_id",
+                    "rule_id",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_create_firewall_rule",
-                ("zone_id", "ruleset_id", "expression", "rule_action", "description", ),
+                (
+                    "zone_id",
+                    "ruleset_id",
+                    "expression",
+                    "rule_action",
+                    "description",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("RULE_INCOMPLETE", "a rule needs an expression, an action and a description"),
-                    Refusal("EXPRESSION_TOO_LONG", "the expression is longer than the provider limit"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "RULE_INCOMPLETE",
+                        "a rule needs an expression, an action and a description",
+                    ),
+                    Refusal(
+                        "EXPRESSION_TOO_LONG",
+                        "the expression is longer than the provider limit",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_update_firewall_rule",
-                ("zone_id", "ruleset_id", "rule_id", "expression", "rule_action", "description", ),
+                (
+                    "zone_id",
+                    "ruleset_id",
+                    "rule_id",
+                    "expression",
+                    "rule_action",
+                    "description",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("RULE_INCOMPLETE", "a rule needs an expression, an action and a description"),
-                    Refusal("EXPRESSION_TOO_LONG", "the expression is longer than the provider limit"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "RULE_INCOMPLETE",
+                        "a rule needs an expression, an action and a description",
+                    ),
+                    Refusal(
+                        "EXPRESSION_TOO_LONG",
+                        "the expression is longer than the provider limit",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_delete_firewall_rule",
-                ("zone_id", "ruleset_id", "rule_id", ),
+                (
+                    "zone_id",
+                    "ruleset_id",
+                    "rule_id",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_list_rate_limit_rules",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_rate_limit_rule",
-                ("zone_id", "ruleset_id", "rule_id", ),
+                (
+                    "zone_id",
+                    "ruleset_id",
+                    "rule_id",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_create_rate_limit_rule",
-                ("zone_id", "ruleset_id", "expression", "rule_action", "description", ),
+                (
+                    "zone_id",
+                    "ruleset_id",
+                    "expression",
+                    "rule_action",
+                    "description",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("RULE_INCOMPLETE", "a rule needs an expression, an action and a description"),
-                    Refusal("EXPRESSION_TOO_LONG", "the expression is longer than the provider limit"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "RULE_INCOMPLETE",
+                        "a rule needs an expression, an action and a description",
+                    ),
+                    Refusal(
+                        "EXPRESSION_TOO_LONG",
+                        "the expression is longer than the provider limit",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_update_rate_limit_rule",
-                ("zone_id", "ruleset_id", "rule_id", "expression", "rule_action", "description", ),
+                (
+                    "zone_id",
+                    "ruleset_id",
+                    "rule_id",
+                    "expression",
+                    "rule_action",
+                    "description",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
-                    Refusal("RULE_INCOMPLETE", "a rule needs an expression, an action and a description"),
-                    Refusal("EXPRESSION_TOO_LONG", "the expression is longer than the provider limit"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "RULE_INCOMPLETE",
+                        "a rule needs an expression, an action and a description",
+                    ),
+                    Refusal(
+                        "EXPRESSION_TOO_LONG",
+                        "the expression is longer than the provider limit",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_delete_rate_limit_rule",
-                ("zone_id", "ruleset_id", "rule_id", ),
+                (
+                    "zone_id",
+                    "ruleset_id",
+                    "rule_id",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
@@ -697,67 +1160,123 @@ CONTRACTS = (
         (
             ToolStep(
                 "edge_list_turnstile_widgets",
-                ("account_id", ),
+                ("account_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_get_turnstile_widget",
-                ("account_id", "sitekey", ),
+                (
+                    "account_id",
+                    "sitekey",
+                ),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_create_turnstile_widget",
-                ("account_id", "name", "domains", "mode", ),
+                (
+                    "account_id",
+                    "name",
+                    "domains",
+                    "mode",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("DOMAINS_EMPTY", "a widget needs at least one domain"),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_update_turnstile_widget",
-                ("account_id", "sitekey", "name", "domains", "mode", ),
+                (
+                    "account_id",
+                    "sitekey",
+                    "name",
+                    "domains",
+                    "mode",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("DOMAINS_EMPTY", "a widget needs at least one domain"),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_delete_turnstile_widget",
-                ("account_id", "sitekey", ),
+                (
+                    "account_id",
+                    "sitekey",
+                ),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_rotate_turnstile_secret",
-                ("account_id", "sitekey", ),
+                (
+                    "account_id",
+                    "sitekey",
+                ),
                 ("result", "secret"),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
@@ -769,33 +1288,51 @@ CONTRACTS = (
         (
             ToolStep(
                 "edge_get_mail_auth_records",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_publish_mail_auth_records",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
             ToolStep(
                 "edge_verify_mail_auth_records",
-                ("zone_id", ),
+                ("zone_id",),
                 ("result",),
                 (
                     Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
-                    Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
-                    Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
@@ -962,7 +1499,18 @@ LOCATIONS = (
 ROLES = (
     BusinessRole(
         "zone-administrator",
-        ("operate-cloudflare", "manage-cloudflare-zones", "manage-cloudflare-dns", "manage-cloudflare-tls", "manage-cloudflare-email", "manage-cloudflare-tunnels", "manage-cloudflare-access", "manage-cloudflare-waf", "manage-cloudflare-turnstile", "manage-cloudflare-mail-auth"),
+        (
+            "operate-cloudflare",
+            "manage-cloudflare-zones",
+            "manage-cloudflare-dns",
+            "manage-cloudflare-tls",
+            "manage-cloudflare-email",
+            "manage-cloudflare-tunnels",
+            "manage-cloudflare-access",
+            "manage-cloudflare-waf",
+            "manage-cloudflare-turnstile",
+            "manage-cloudflare-mail-auth",
+        ),
         "Runs DNS, TLS and email routing for public zones.",
     ),
 )
