@@ -140,10 +140,20 @@ def _get(template: str, *query: str) -> Callable[[dict[str, Any]], Plan]:
 
 
 def _send(
-    method: str, template: str, *body: str, whole: str | None = None
+    method: str,
+    template: str,
+    *body: str,
+    whole: str | None = None,
+    rename: dict[str, str] | None = None,
 ) -> Callable[[dict[str, Any]], Plan]:
+    names = rename or {}
+
     def plan(a: dict[str, Any]) -> Plan:
-        payload = a[whole] if whole else {k: a[k] for k in body if a.get(k) is not None}
+        payload = (
+            a[whole]
+            if whole
+            else {names.get(k, k): a[k] for k in body if a.get(k) is not None}
+        )
         return method, _path(template, a), {}, payload
 
     return plan
@@ -230,7 +240,7 @@ def _check_application(a: dict[str, Any]) -> None:
 
 
 def _check_rule(a: dict[str, Any]) -> None:
-    for name in ("expression", "action", "description"):
+    for name in ("expression", "rule_action", "description"):
         if not a.get(name):
             raise Refusal(RULE_INCOMPLETE, f"a rule needs {name}")
     if len(str(a["expression"])) > EXPRESSION_LIMIT:
@@ -769,11 +779,11 @@ def _ops() -> tuple[Op, ...]:
             "zone_id": ZONE,
             "ruleset_id": RULESET,
             "expression": _s("Rule expression."),
-            "action": _s("Rule action."),
+            "rule_action": _s("Rule action, such as block or challenge."),
             "description": _s("Rule description."),
             **extra,
         }
-        body = ("expression", "action", "description", *extra)
+        body = ("expression", "rule_action", "description", *extra)
         add(
             "waf",
             f"list_{kind}_rules",
@@ -796,8 +806,13 @@ def _ops() -> tuple[Op, ...]:
             f"create_{kind}_rule",
             f"Create a {noun}; it needs an expression, an action and a description.",
             rp,
-            ("zone_id", "ruleset_id", "expression", "action", "description"),
-            _send("POST", rs + "/{ruleset_id}/rules", *body),
+            ("zone_id", "ruleset_id", "expression", "rule_action", "description"),
+            _send(
+                "POST",
+                rs + "/{ruleset_id}/rules",
+                *body,
+                rename={"rule_action": "action"},
+            ),
             check=_check_rule,
             audit=_rule_audit,
         )
@@ -806,8 +821,13 @@ def _ops() -> tuple[Op, ...]:
             f"update_{kind}_rule",
             f"Update a {noun}.",
             {**rp, "rule_id": RULE},
-            ("zone_id", "ruleset_id", "rule_id", "expression", "action", "description"),
-            _send("PATCH", rs + "/{ruleset_id}/rules/{rule_id}", *body),
+            ("zone_id", "ruleset_id", "rule_id", "expression", "rule_action", "description"),
+            _send(
+                "PATCH",
+                rs + "/{ruleset_id}/rules/{rule_id}",
+                *body,
+                rename={"rule_action": "action"},
+            ),
             check=_check_rule,
             before=f"get_{kind}_rule",
             audit=_rule_audit,
