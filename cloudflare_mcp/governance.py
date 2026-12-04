@@ -19,6 +19,7 @@ from fastmcp.tools import ToolResult
 from scion_sdk.config import setting
 from scion_sdk.mcp.confirmation import ctx_confirm_destructive
 
+from .facades import PREFIX
 from .upstreams import NAMESPACE
 
 __all__ = [
@@ -56,9 +57,12 @@ WRITE_VERBS = (
     "remove",
     "enable",
     "disable",
+    "replace",
+    "rotate",
+    "publish",
 )
 #: Arguments that name a scope checked against the allow list.
-SCOPE_ARGUMENTS: tuple[str, ...] = ("zone_id",)
+SCOPE_ARGUMENTS: tuple[str, ...] = ("zone_id", "account_id")
 ALLOWED_SCOPES_SETTING = "CLOUDFLARE_ALLOWED_SCOPES"
 TOKEN_ENV = "CLOUDFLARE_TOKEN"
 _SECRET_WORDS = ("token", "secret", "password", "key", "authorization")
@@ -68,7 +72,7 @@ def is_write(name: str, annotations: Any = None) -> bool:
     """A tool writes unless it is annotated read-only or its verb reads."""
     if annotations is not None and getattr(annotations, "readOnlyHint", None) is True:
         return False
-    bare = name.removeprefix(f"{NAMESPACE}_")
+    bare = name.removeprefix(f"{NAMESPACE}_").removeprefix(f"{PREFIX}_")
     return bare.split("_", 1)[0] in WRITE_VERBS
 
 
@@ -106,7 +110,7 @@ class GovernanceMiddleware(Middleware):
     async def on_call_tool(self, context: MiddlewareContext, call_next):
         name = context.message.name
         arguments = dict(context.message.arguments or {})
-        if not name.startswith(f"{NAMESPACE}_"):
+        if not name.startswith((f"{NAMESPACE}_", f"{PREFIX}_")):
             return await call_next(context)
         if not os.environ.get(TOKEN_ENV):
             return _refusal(CREDENTIAL_UNSET, f"{TOKEN_ENV} is not set")
@@ -122,35 +126,47 @@ class GovernanceMiddleware(Middleware):
             tool = await context.fastmcp_context.fastmcp.get_tool(name)
         write = is_write(name, getattr(tool, "annotations", None))
         approval = None
+        snapshot = getattr(tool, "snapshot", None)
+        old_value = None
         if write:
             approved = await ctx_confirm_destructive(
                 context.fastmcp_context,
                 f"{name} changes Cloudflare state",
                 confirmation_arguments=arguments,
+                explicit_confirm=arguments.get("confirm") is True,
             )
             if approved is not True:
                 if approved is not False:
                     return approved
                 return _refusal(WRITE_NOT_APPROVED, f"{name} needs approval")
             approval = "confirmed"
+            if snapshot is not None:
+                try:
+                    old_value = await snapshot(arguments)
+                except Exception:
+                    old_value = None
         try:
             result = await call_next(context)
-        except Exception as error:  # noqa: BLE001 - every upstream failure becomes a typed code
+        except Exception as error:
             return _refusal(_failure_code(error), type(error).__name__)
         if write:
             caller = getattr(context.fastmcp_context, "client_id", None)
-            AUDIT.info(
-                json.dumps(
-                    {
-                        "tool": name,
-                        "arguments": _redacted(arguments),
-                        "caller": caller,
-                        "approval": approval,
-                    },
-                    sort_keys=True,
-                    default=str,
-                )
-            )
+            record = {
+                "tool": name,
+                "arguments": _redacted(arguments),
+                "caller": caller,
+                "approval": approval,
+            }
+            audit_fields = getattr(tool, "audit_fields", None)
+            if audit_fields is not None and getattr(tool, "op", None) is not None:
+                if tool.op.audit is not None:
+                    new_value = getattr(result, "structured_content", None) or {}
+                    record.update(
+                        await audit_fields(
+                            arguments, (old_value, new_value.get("result"))
+                        )
+                    )
+            AUDIT.info(json.dumps(record, sort_keys=True, default=str))
         return result
 
 

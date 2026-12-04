@@ -1,8 +1,9 @@
 """The declared upstream surface lists the provider's published tools (CONN-CLOUDFLARE-MCP-R016)."""
 
 import pytest
-
 from cloudflare_mcp.connector_contracts import CONTRACTS, LINKS, UPSTREAM_TOOLS
+from cloudflare_mcp.facades import FACADE_TOOLS
+from cloudflare_mcp.mail_auth import MAIL_AUTH_OPS
 
 pytestmark = pytest.mark.spec("CONN-CLOUDFLARE-MCP-R016")
 
@@ -29,4 +30,5 @@ def test_every_declared_tool_is_called_by_a_contract_and_linked() -> None:
         "registry_deactivate",
         "registry_status",
     }
-    assert declared | registry == called == linked
+    typed = set(FACADE_TOOLS) | {f"edge_{op.name}" for op in MAIL_AUTH_OPS}
+    assert declared | registry | typed == called == linked

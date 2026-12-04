@@ -75,6 +75,47 @@ UPSTREAM_TOOLS = (
     ),
 )
 
+
+def _typed_contracts() -> tuple[ToolUseContract, ...]:
+    """One single-step contract per typed operation of the facade tables."""
+    from .facades import OPS
+    from .mail_auth import MAIL_AUTH_OPS
+
+    guards = (
+        Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
+        Refusal("SCOPE_NOT_ALLOWED", "the zone or account is outside the allow list"),
+        Refusal("INVALID_ARGUMENT", "an argument failed its check before any request"),
+        Refusal("UPSTREAM_ERROR", "the provider returned an error"),
+    )
+    return tuple(
+        ToolUseContract(
+            op.name.replace("_", "-"),
+            (ToolStep(op.tool, tuple(op.required), ("result",), guards),),
+            op.description,
+        )
+        for op in (*OPS, *MAIL_AUTH_OPS)
+    )
+
+
+def _typed_links() -> tuple[SurfaceLink, ...]:
+    """Each operation group is named by the operator prompt and the operations skill."""
+    from .facades import OPS
+    from .mail_auth import MAIL_AUTH_OPS
+
+    groups: dict[str, list[str]] = {}
+    for op in (*OPS, *MAIL_AUTH_OPS):
+        groups.setdefault(op.group, []).append(op.tool)
+    return tuple(
+        SurfaceLink(
+            f"operate-cloudflare-{group.replace('_', '-')}",
+            tools=tuple(tools),
+            prompts=("cloudflare-operator", "cloudflare-zone-administrator"),
+            skills=("cloudflare-operations",),
+        )
+        for group, tools in groups.items()
+    )
+
+
 CONTRACTS = (
     ToolUseContract(
         "manage-cloudflare-namespaces",
@@ -138,7 +179,7 @@ CONTRACTS = (
         (ToolStep("cloudflare_docs", (), ("results",)),),
         "Look up provider documentation before choosing an endpoint.",
     ),
-)
+) + _typed_contracts()
 
 LINKS = (
     SurfaceLink(
@@ -164,7 +205,7 @@ LINKS = (
         prompts=("cloudflare-operator",),
         skills=("cloudflare-operations",),
     ),
-)
+) + _typed_links()
 
 LOCATIONS = (
     DataLocation(
