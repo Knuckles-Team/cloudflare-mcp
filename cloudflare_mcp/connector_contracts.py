@@ -341,6 +341,10 @@ CONTRACTS = (
                         "INVALID_ARGUMENT",
                         "an argument failed its check before any request",
                     ),
+                    Refusal(
+                        "INSECURE_TLS_MODE",
+                        "the mode is off or flexible, an insecure edge configuration",
+                    ),
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),

@@ -43,11 +43,14 @@ EXPRESSION_LIMIT = 4096
 PROXIABLE = ("A", "AAAA", "CNAME")
 RECORD_TYPES = ("A", "AAAA", "CNAME", "TXT", "MX")
 TLS_MODES = ("off", "flexible", "full", "strict")
+#: The weak edge configurations of TLS_MODES; the set tool refuses them.
+INSECURE_TLS_MODES = ("off", "flexible")
 FIREWALL_PHASE = "http_request_firewall_custom"
 RATE_LIMIT_PHASE = "http_ratelimit"
 
 RECORD_TYPE_NOT_PROXIABLE = "RECORD_TYPE_NOT_PROXIABLE"
 INVALID_ARGUMENT = "INVALID_ARGUMENT"
+INSECURE_TLS_MODE = "INSECURE_TLS_MODE"
 INGRESS_INVALID = "INGRESS_INVALID"
 APPLICATION_WITHOUT_POLICY = "APPLICATION_WITHOUT_POLICY"
 POLICY_OPEN_TO_EVERYONE = "POLICY_OPEN_TO_EVERYONE"
@@ -180,8 +183,14 @@ def _check_record(a: dict[str, Any]) -> None:
 
 
 def _check_tls(a: dict[str, Any]) -> None:
-    if a.get("mode") not in TLS_MODES:
+    mode = a.get("mode")
+    if mode not in TLS_MODES:
         raise Refusal(INVALID_ARGUMENT, f"mode must be one of {', '.join(TLS_MODES)}")
+    if mode in INSECURE_TLS_MODES:
+        raise Refusal(
+            INSECURE_TLS_MODE,
+            f"{mode} is an insecure edge TLS mode; set full or strict instead",
+        )
 
 
 def _allowed_zones() -> frozenset[str]:
@@ -432,8 +441,8 @@ def _ops() -> tuple[Op, ...]:
     add(
         "tls",
         "set_tls_mode",
-        "Set the TLS mode of a zone to off, flexible, full or strict.",
-        {"zone_id": ZONE, "mode": _s("TLS mode: off, flexible, full or strict.")},
+        "Set the TLS mode of a zone to full or strict; off and flexible are refused as insecure.",
+        {"zone_id": ZONE, "mode": _s("TLS mode: full or strict.")},
         ("zone_id", "mode"),
         lambda a: (
             "PATCH",
