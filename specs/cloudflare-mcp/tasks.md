@@ -25,3 +25,4 @@ Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requireme
 - [ ] T021 [US21] CONN-CLOUDFLARE-MCP-R020 Turnstile widget tools.
 - [ ] T022 [US22] CONN-CLOUDFLARE-MCP-R021 Edge facades share the write guards.
 - [ ] T023 [US23] CONN-CLOUDFLARE-MCP-R022 The connector pack is complete and publishable.
+- [ ] T024 [US24] CONN-CLOUDFLARE-MCP-R023 Refuse insecure edge TLS modes.

@@ -258,3 +258,4 @@ behavior, version files, container files and gates; the SDK and pipelines own th
 | FR-015 | `CONN-CLOUDFLARE-MCP-R014` | plan.md#phase-1-design | T-015 |  |
 | FR-016 | `CONN-CLOUDFLARE-MCP-R015` | plan.md#phase-1-design | T-016 |  |
 | FR-017 | `CONN-CLOUDFLARE-MCP-R016` | plan.md#phase-1-design | T-017 |  |
+| FR-018 | `CONN-CLOUDFLARE-MCP-R023` | plan.md#phase-1-design | T-024 |  |
