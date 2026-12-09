@@ -8,6 +8,7 @@ SDK's declared surface contract.
 """
 
 import importlib
+from unittest import mock
 
 import pytest
 from scion_sdk.connector import installed_connectors, resolve_connector
@@ -19,7 +20,7 @@ PACKAGE = "cloudflare_mcp"
 
 
 @pytest.mark.spec("CONN-CLOUDFLARE-MCP-R013")
-def test_single_entry_passes_coverage_gate(monkeypatch):
+def test_single_entry_passes_coverage_gate():
     # --- One fleet entry -----------------------------------------------
     # The installed distribution declares exactly one connector, resolved by
     # its fleet name — what the arbora fleet catalog serves.
@@ -34,17 +35,26 @@ def test_single_entry_passes_coverage_gate(monkeypatch):
     # registry tools only for a connector that declares an upstream) but
     # stays disabled while the URL setting is unset: no upstream is contacted
     # at build time and the namespace activates lazily from the setting.
+    # The settings reader is replaced for the build call, so the process
+    # environment is never touched.
     upstreams = importlib.import_module(f"{PACKAGE}.upstreams")
-    monkeypatch.delenv(upstreams.URL_SETTING, raising=False)
-    disabled = upstreams.build_upstreams()
+
+    def unset(key, default=None, cast=None):
+        return default
+
+    def url_only(key, default=None, cast=None):
+        return (
+            "https://provider.example/mcp" if key == upstreams.URL_SETTING else default
+        )
+
+    with mock.patch.object(upstreams, "setting", unset):
+        disabled = upstreams.build_upstreams()
     assert len(disabled) == 1
     assert disabled[0].name == NAMESPACE
     assert disabled[0].enabled is False
 
-    monkeypatch.setenv(
-        upstreams.URL_SETTING, "https://provider.example/mcp"
-    )  # sanitizer:ignore - synthetic fixture
-    enabled = upstreams.build_upstreams()
+    with mock.patch.object(upstreams, "setting", url_only):
+        enabled = upstreams.build_upstreams()
     assert enabled[0].enabled is True
     assert enabled[0].url == "https://provider.example/mcp"
 
