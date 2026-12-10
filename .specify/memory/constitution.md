@@ -24,7 +24,7 @@ This connector wraps Cloudflare and nothing else. Shared helpers, domain maths a
 
 Each API operation is one public method of `Api` and one served tool. No tool condenses operations behind an action or parameter dispatch.
 
-**Enforced by:** `scripts/check_tool_parity.py` in the `mcp-builder` skill and `connector-surface-audit`.
+**Enforced by:** `scripts/check_tool_parity.py` in the `connector-builder` skill and `connector-surface-audit`.
 
 **Plan check:** Does every new operation add exactly one method and one tool?
 
