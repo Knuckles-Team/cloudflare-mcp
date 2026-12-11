@@ -2,6 +2,8 @@
 
 from types import SimpleNamespace
 
+import pytest
+
 from cloudflare_mcp import probe
 
 
@@ -13,6 +15,7 @@ def _tool(name):
     )
 
 
+@pytest.mark.spec("CONN-CLOUDFLARE-MCP-R002")
 def test_probe_reports_drift(monkeypatch, capsys):
     async def tools(url):
         return [_tool("get_zones"), _tool("get_zones_zone_id_dns_records")]

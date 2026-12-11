@@ -9,6 +9,7 @@ import asyncio
 import os
 import socket
 
+import pytest
 from fastmcp import Client, FastMCP
 
 
@@ -87,5 +88,6 @@ async def _test_served_tools_cover_upstream_with_typed_schemas(monkeypatch):
             task.cancel()
 
 
+@pytest.mark.spec("CONN-CLOUDFLARE-MCP-R015")
 def test_served_tools_cover_upstream_with_typed_schemas(monkeypatch):
     asyncio.run(_test_served_tools_cover_upstream_with_typed_schemas(monkeypatch))
