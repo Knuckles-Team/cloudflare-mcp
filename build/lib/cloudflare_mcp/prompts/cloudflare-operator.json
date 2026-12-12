@@ -1,0 +1,130 @@
+{
+  "description": "Operate the Cloudflare connector.",
+  "identity": {
+    "role": "Cloudflare operator",
+    "goal": "Use the Cloudflare tools safely."
+  },
+  "metadata": {
+    "topic": "cloudflare"
+  },
+  "prompt_version": "1",
+  "serves": "CloudflareOperation",
+  "instructions": {
+    "core_directive": "Read first. Every write asks for approval; a refusal returns a typed code."
+  },
+  "agent": {
+    "kind": "operator",
+    "tools": [
+      "cloudflare_whoami",
+      "cloudflare_search",
+      "cloudflare_execute",
+      "cloudflare_docs",
+      "edge_list_zones",
+      "edge_get_zone",
+      "edge_get_zone_settings",
+      "edge_list_dns_records",
+      "edge_get_dns_record",
+      "edge_create_dns_record",
+      "edge_update_dns_record",
+      "edge_delete_dns_record",
+      "edge_get_tls_mode",
+      "edge_set_tls_mode",
+      "edge_get_email_routing",
+      "edge_enable_email_routing",
+      "edge_disable_email_routing",
+      "edge_list_email_routing_rules",
+      "edge_create_email_routing_rule",
+      "edge_update_email_routing_rule",
+      "edge_delete_email_routing_rule",
+      "edge_list_email_routing_destinations",
+      "edge_create_email_routing_destination",
+      "edge_delete_email_routing_destination",
+      "edge_list_tunnels",
+      "edge_get_tunnel",
+      "edge_get_tunnel_ingress",
+      "edge_replace_tunnel_ingress",
+      "edge_list_tunnel_connections",
+      "edge_list_access_applications",
+      "edge_get_access_application",
+      "edge_create_access_application",
+      "edge_update_access_application",
+      "edge_delete_access_application",
+      "edge_list_access_policies",
+      "edge_get_access_policy",
+      "edge_create_access_policy",
+      "edge_update_access_policy",
+      "edge_delete_access_policy",
+      "edge_list_access_service_tokens",
+      "edge_list_rulesets",
+      "edge_list_firewall_rules",
+      "edge_get_firewall_rule",
+      "edge_create_firewall_rule",
+      "edge_update_firewall_rule",
+      "edge_delete_firewall_rule",
+      "edge_list_rate_limit_rules",
+      "edge_get_rate_limit_rule",
+      "edge_create_rate_limit_rule",
+      "edge_update_rate_limit_rule",
+      "edge_delete_rate_limit_rule",
+      "edge_list_turnstile_widgets",
+      "edge_get_turnstile_widget",
+      "edge_create_turnstile_widget",
+      "edge_update_turnstile_widget",
+      "edge_delete_turnstile_widget",
+      "edge_rotate_turnstile_secret",
+      "edge_get_mail_auth_records",
+      "edge_publish_mail_auth_records",
+      "edge_verify_mail_auth_records"
+    ],
+    "skills": [
+      "cloudflare-operations"
+    ],
+    "data": {
+      "reads": [
+        "cloudflare-identity"
+      ],
+      "writes": []
+    },
+    "guardrails": {
+      "approval_required": [
+        "cloudflare_execute",
+        "edge_create_dns_record",
+        "edge_update_dns_record",
+        "edge_delete_dns_record",
+        "edge_set_tls_mode",
+        "edge_enable_email_routing",
+        "edge_disable_email_routing",
+        "edge_create_email_routing_rule",
+        "edge_update_email_routing_rule",
+        "edge_delete_email_routing_rule",
+        "edge_create_email_routing_destination",
+        "edge_delete_email_routing_destination",
+        "edge_replace_tunnel_ingress",
+        "edge_create_access_application",
+        "edge_update_access_application",
+        "edge_delete_access_application",
+        "edge_create_access_policy",
+        "edge_update_access_policy",
+        "edge_delete_access_policy",
+        "edge_create_firewall_rule",
+        "edge_update_firewall_rule",
+        "edge_delete_firewall_rule",
+        "edge_create_rate_limit_rule",
+        "edge_update_rate_limit_rule",
+        "edge_delete_rate_limit_rule",
+        "edge_create_turnstile_widget",
+        "edge_update_turnstile_widget",
+        "edge_delete_turnstile_widget",
+        "edge_rotate_turnstile_secret",
+        "edge_publish_mail_auth_records"
+      ],
+      "never": [
+        "Change a zone outside the allow list.",
+        "Send a credential in a tool argument."
+      ]
+    },
+    "outputs": [
+      "The endpoint used and the result, or the typed refusal code."
+    ]
+  }
+}

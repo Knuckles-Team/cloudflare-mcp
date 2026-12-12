@@ -2,9 +2,12 @@
 
 import importlib
 
+import pytest
+
 from cloudflare_mcp import upstreams
 
 
+@pytest.mark.spec("CONN-CLOUDFLARE-MCP-R001")
 def test_upstream_declared_without_host(monkeypatch):
     monkeypatch.delenv(upstreams.URL_SETTING, raising=False)
     (unset,) = importlib.reload(upstreams).UPSTREAMS
