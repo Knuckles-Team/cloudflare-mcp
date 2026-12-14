@@ -27,3 +27,4 @@ Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requireme
 - [ ] T023 [US23] CONN-CLOUDFLARE-MCP-R022 The connector pack is complete and publishable.
 - [ ] T024 [US24] CONN-CLOUDFLARE-MCP-R023 Refuse insecure edge TLS modes.
 - [x] T025 [US1] CONN-CLOUDFLARE-MCP-R024 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [ ] T026 [US1] CONN-CLOUDFLARE-MCP-R025 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
