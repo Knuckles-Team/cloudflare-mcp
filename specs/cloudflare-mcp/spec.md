@@ -259,3 +259,28 @@ behavior, version files, container files and gates; the SDK and pipelines own th
 | FR-016 | `CONN-CLOUDFLARE-MCP-R015` | plan.md#phase-1-design | T-016 |  |
 | FR-017 | `CONN-CLOUDFLARE-MCP-R016` | plan.md#phase-1-design | T-017 |  |
 | FR-018 | `CONN-CLOUDFLARE-MCP-R023` | plan.md#phase-1-design | T-024 |  |
+
+## Cross-connector use cases
+
+The Cloudflare record class joins with the classes other fleet connectors serve through the shared hostname key of the network-edge link. Each competency question joins it with the classes of at least two other fleet connectors.
+
+### CQ-1 Which Cloudflare DNS and proxy records name a host that caddy-mcp routes and adguard-home-agent rewrites?
+
+- Join keys: hostname:{fqdn} from the record name, lower-case, trailing dot removed, wildcard label kept (contract network-edge-link); the caddy-mcp route host matcher and the adguard-home-agent rewrite domain carry the same key
+- OWL: CloudflareOperation hasLinkKey LinkKey; Route hasLinkKey LinkKey; AdGuardRewrite hasLinkKey LinkKey; the symmetric derived property sameHostname joins every record that shares the key node
+- SHACL: every record whose name is a usable host carries one hasLinkKey whose key starts with hostname:
+- UQL: SELECT ?c ?r WHERE { ?c a :CloudflareOperation ; core:sameHostname ?r . ?r a :Route }
+
+### CQ-2 Which public records of Cloudflare have an authoritative twin in the technitium-dns-mcp zones?
+
+- Join keys: hostname:{fqdn} from the Cloudflare record name and from the technitium-dns-mcp record name with its zone
+- OWL: CloudflareOperation hasLinkKey LinkKey; DnsRecord hasLinkKey LinkKey; sameHostname is derived over the shared key node
+- SHACL: two records with the same key node name the same lower-case fully qualified host
+- UQL: SELECT ?c ?d WHERE { ?c a :CloudflareOperation ; core:sameHostname ?d . ?d a :DnsRecord }
+
+### CQ-3 Which proxied Cloudflare records are published through a tunnel of tunnel-manager and answered by an adguard-home-agent rewrite?
+
+- Join keys: hostname:{fqdn} from the Cloudflare record name, the tunnel public hostname of tunnel-manager and the rewrite domain of adguard-home-agent
+- OWL: CloudflareOperation hasLinkKey LinkKey; HostGroup hasLinkKey LinkKey; AdGuardRewrite hasLinkKey LinkKey; sameHostname is derived over the shared key node
+- SHACL: a record name that is no host name is refused for that edge and counted, never failing the run
+- UQL: SELECT ?c ?t ?a WHERE { ?c a :CloudflareOperation ; core:sameHostname ?t, ?a . ?t a :HostGroup . ?a a :AdGuardRewrite }
