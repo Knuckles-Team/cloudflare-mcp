@@ -284,3 +284,5 @@ The Cloudflare record class joins with the classes other fleet connectors serve 
 - OWL: CloudflareOperation hasLinkKey LinkKey; HostGroup hasLinkKey LinkKey; AdGuardRewrite hasLinkKey LinkKey; sameHostname is derived over the shared key node
 - SHACL: a record name that is no host name is refused for that edge and counted, never failing the run
 - UQL: SELECT ?c ?t ?a WHERE { ?c a :CloudflareOperation ; core:sameHostname ?t, ?a . ?t a :HostGroup . ?a a :AdGuardRewrite }
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-CLOUDFLARE-MCP-R028; it resolves against pipelines' main when its hosting PR merges).

@@ -29,3 +29,7 @@ Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requireme
 - [x] T025 [US1] CONN-CLOUDFLARE-MCP-R024 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
 - [ ] T026 [US1] CONN-CLOUDFLARE-MCP-R025 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [ ] T027 [US1] CONN-CLOUDFLARE-MCP-R026 Declare the record source and its peer edge of the network-edge link and bind the tests.
+- [ ] T028 [US1] CONN-CLOUDFLARE-MCP-R027 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T029 [US1] CONN-CLOUDFLARE-MCP-R028 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
+- [ ] T030 [US1] CONN-CLOUDFLARE-MCP-R029 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T031 [US1] CONN-CLOUDFLARE-MCP-R030 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
