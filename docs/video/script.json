@@ -1,0 +1,37 @@
+{
+  "topic": "cloudflare-mcp — cloudflare connector",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "MCP connector for Cloudflare."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "cloudflare-mcp serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "Wraps the provider's MCP server."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "Settings: CLOUDFLARE_UPSTREAM_URL, CLOUDFLARE_TOKEN, CLOUDFLARE_ALLOWED_SCOPES."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Format code using ruff format ."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Lint code using ruff check ."
+    }
+  ]
+}
