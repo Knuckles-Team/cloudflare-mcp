@@ -29,3 +29,4 @@ Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requireme
 - [x] T025 [US1] CONN-CLOUDFLARE-MCP-R024 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [ ] T026 [US1] CONN-CLOUDFLARE-MCP-R025 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [ ] T027 [US1] CONN-CLOUDFLARE-MCP-R026 Declare the record source and its peer edge of the network-edge link and bind the tests.
+- [ ] T028 [US1] CONN-CLOUDFLARE-MCP-R027 The connector declares what it provides to the core.
