@@ -1,9 +1,0 @@
-schema_version: '1'
-connector: cloudflare-mcp
-ontology_source: cloudflare
-sync: []
-governance:
-  default_acl: quarantine
-  identity: opaque-reference
-  tenant: required-at-materialization
-  provenance: required-at-materialization
