@@ -1518,3 +1518,30 @@ ROLES = (
         "Runs DNS, TLS and email routing for public zones.",
     ),
 )
+
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "edge_create_access_application": "destructive",
+    "edge_create_access_policy": "destructive",
+    "edge_create_dns_record": "write",
+    "edge_create_email_routing_destination": "destructive",
+    "edge_create_email_routing_rule": "destructive",
+    "edge_create_firewall_rule": "destructive",
+    "edge_create_rate_limit_rule": "destructive",
+    "edge_create_turnstile_widget": "write",
+    "edge_disable_email_routing": "destructive",
+    "edge_enable_email_routing": "destructive",
+    "edge_publish_mail_auth_records": "destructive",
+    "edge_replace_tunnel_ingress": "destructive",
+    "edge_rotate_turnstile_secret": "destructive",
+    "edge_set_tls_mode": "destructive",
+    "edge_update_access_application": "destructive",
+    "edge_update_access_policy": "destructive",
+    "edge_update_dns_record": "destructive",
+    "edge_update_email_routing_rule": "destructive",
+    "edge_update_firewall_rule": "destructive",
+    "edge_update_rate_limit_rule": "destructive",
+    "edge_update_turnstile_widget": "write",
+}
