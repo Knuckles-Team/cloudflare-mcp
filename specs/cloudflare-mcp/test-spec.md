@@ -28,6 +28,8 @@ Governing spec: [spec.md](spec.md).
 | T-022 | `CONN-CLOUDFLARE-MCP-R021` | Contract | `tests/test_governance.py::test_edge_write_tools_use_the_shared_guards_and_account_scope` | Edge facades share the write guards holds. |  |
 | T-023 | `CONN-CLOUDFLARE-MCP-R022` | Contract | `tests/test_connector_content.py::test_served_content_matches_the_built_wheel_contents` | The connector pack is complete and publishable holds. |  |
 | T-024 | `CONN-CLOUDFLARE-MCP-R023` | Contract | `tests/test_tls_tools.py::test_insecure_tls_mode_refused` | Refuse insecure edge TLS modes holds. |  |
+| T-025 | `CONN-CLOUDFLARE-MCP-R027` | `tests/test_agent_rows.py` | The prompt `cloudflare-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-026 | `CONN-CLOUDFLARE-MCP-R028` | `tests/test_agent_rows.py` | The prompt `cloudflare-zone-administrator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 

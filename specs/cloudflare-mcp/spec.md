@@ -259,6 +259,8 @@ behavior, version files, container files and gates; the SDK and pipelines own th
 | FR-016 | `CONN-CLOUDFLARE-MCP-R015` | plan.md#phase-1-design | T-016 |  |
 | FR-017 | `CONN-CLOUDFLARE-MCP-R016` | plan.md#phase-1-design | T-017 |  |
 | FR-018 | `CONN-CLOUDFLARE-MCP-R023` | plan.md#phase-1-design | T-024 |  |
+| FR-001 | `CONN-CLOUDFLARE-MCP-R027` | [plan.md](plan.md) | T-025 | [test-spec.md](test-spec.md) |
+| FR-002 | `CONN-CLOUDFLARE-MCP-R028` | [plan.md](plan.md) | T-026 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
