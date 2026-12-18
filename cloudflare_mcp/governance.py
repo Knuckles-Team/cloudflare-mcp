@@ -26,9 +26,11 @@ from .facades import PREFIX
 from .upstreams import NAMESPACE
 
 __all__ = [
+    "EFFECT_KEY",
     "REFUSAL_CODES",
     "SCOPE_ARGUMENTS",
     "GovernanceMiddleware",
+    "declared_effect",
     "is_write",
     "register_governance",
 ]
@@ -75,8 +77,26 @@ _HASHED_ARGUMENTS = ("email", "emails")
 _SECRET_WORDS = ("token", "secret", "password", "key", "authorization")
 
 
-def is_write(name: str, annotations: Any = None) -> bool:
-    """A tool writes unless it is annotated read-only or its verb reads."""
+#: The key of a tool's declared effect in its metadata: read, write or destructive.
+EFFECT_KEY = "cloudflare/effect"
+WRITE_EFFECTS = ("write", "destructive")
+
+
+def declared_effect(tool: Any) -> str | None:
+    """The effect a tool declares for itself, or ``None`` when it declares none."""
+    meta = getattr(tool, "meta", None) or {}
+    effect = meta.get(EFFECT_KEY)
+    return effect if isinstance(effect, str) else None
+
+
+def is_write(name: str, annotations: Any = None, effect: str | None = None) -> bool:
+    """A tool writes when it declares a write effect; otherwise its verb decides.
+
+    The declared effect is the authority: no name can hide a write from approval.
+    The verb of the name is the secondary check for a tool that declares nothing.
+    """
+    if effect in WRITE_EFFECTS:
+        return True
     if annotations is not None and getattr(annotations, "readOnlyHint", None) is True:
         return False
     bare = name.removeprefix(f"{NAMESPACE}_").removeprefix(f"{PREFIX}_")
@@ -148,7 +168,9 @@ class GovernanceMiddleware(Middleware):
         tool = None
         if context.fastmcp_context is not None:
             tool = await context.fastmcp_context.fastmcp.get_tool(name)
-        write = is_write(name, getattr(tool, "annotations", None))
+        write = is_write(
+            name, getattr(tool, "annotations", None), declared_effect(tool)
+        )
         approval = None
         snapshot = getattr(tool, "snapshot", None)
         old_value = None

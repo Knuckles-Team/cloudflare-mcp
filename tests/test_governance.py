@@ -147,3 +147,64 @@ def test_edge_write_tools_use_the_shared_guards_and_account_scope(monkeypatch):
     assert foreign["code"] == governance.SCOPE_NOT_ALLOWED
     assert api.writes() == []
     assert ACCOUNT  # the allowed account is the fixture default
+
+
+class _Declared(SimpleNamespace):
+    """A tool that declares its effect and nothing else."""
+
+
+async def _test_declared_effect_demands_approval_whatever_the_name(monkeypatch):
+    monkeypatch.setenv(governance.TOKEN_ENV, "unit-test")
+    odd = "edge_zz_frobnicate_quietly"
+    assert not governance.is_write(odd)
+    assert governance.is_write(odd, None, "write")
+    assert governance.is_write(odd, None, "destructive")
+    assert not governance.is_write(odd, None, "read")
+    tool = _Declared(meta={governance.EFFECT_KEY: "destructive"}, annotations=None)
+
+    async def get_tool(name):
+        return tool
+
+    context = SimpleNamespace(
+        message=_Message(name=odd, arguments={}),
+        fastmcp_context=SimpleNamespace(fastmcp=SimpleNamespace(get_tool=get_tool)),
+    )
+    sent = []
+
+    async def upstream(_):
+        sent.append(_)
+
+    result = await governance.GovernanceMiddleware().on_call_tool(context, upstream)
+    assert result.structured_content["code"] == governance.WRITE_NOT_APPROVED
+    assert sent == []
+
+
+@pytest.mark.spec("CONN-CLOUDFLARE-MCP-R009")
+def test_declared_effect_demands_approval_whatever_the_name(monkeypatch):
+    asyncio.run(_test_declared_effect_demands_approval_whatever_the_name(monkeypatch))
+
+
+@pytest.mark.spec("CONN-CLOUDFLARE-MCP-R009")
+def test_every_served_tool_declaring_a_write_refuses_without_approval(monkeypatch):
+    from edge_fixture import FakeCloudflare, call_sync
+
+    api = FakeCloudflare()
+
+    async def scenario(client):
+        declared = {}
+        for tool in await client.list_tools():
+            effect = (tool.meta or {}).get(governance.EFFECT_KEY)
+            if effect in governance.WRITE_EFFECTS:
+                declared[tool.name] = effect
+        outcomes = {}
+        for name in declared:
+            result = await client.call_tool(name, {}, raise_on_error=False)
+            outcomes[name] = result.structured_content or {}
+        return declared, outcomes
+
+    declared, outcomes = call_sync(monkeypatch, api, scenario)
+    assert declared["edge_access_grant"] == "write"
+    assert declared["edge_access_revoke"] == "destructive"
+    for name, outcome in outcomes.items():
+        assert outcome.get("code") == governance.WRITE_NOT_APPROVED, name
+    assert api.writes() == []

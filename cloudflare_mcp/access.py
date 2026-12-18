@@ -22,6 +22,7 @@ from fastmcp.tools import ToolResult
 from mcp.types import ToolAnnotations
 
 from .facades import CONFIRM, INVALID_ARGUMENT, PREFIX, FacadeTool, Op, Refusal, _get
+from .governance import EFFECT_KEY
 
 __all__ = [
     "ACCESS_OPS",
@@ -475,6 +476,13 @@ class AccessTool(FacadeTool):
         return ToolResult(content=json.dumps(payload), structured_content=payload)
 
 
+def _effect(name: str) -> str:
+    """The declared effect of an operation; governance reads it to demand approval."""
+    if name in _DESTRUCTIVE_OPS:
+        return "destructive"
+    return "read" if name in _READ_OPS else "write"
+
+
 def _audit(arguments: dict[str, Any], old: Any, new: Any) -> dict[str, Any]:
     """The application ids a write touched; emails reach the log as hashes only."""
     new = new if isinstance(new, dict) else {}
@@ -578,6 +586,7 @@ def register_access(ctx: Any) -> None:
                     openWorldHint=True,
                 ),
                 tags={"access", op.group},
+                meta={EFFECT_KEY: _effect(op.name)},
                 op=op,
             )
         )
