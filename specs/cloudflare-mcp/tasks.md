@@ -21,6 +21,11 @@ Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requireme
 - [ ] T017 [US17] CONN-CLOUDFLARE-MCP-R016 Declared upstream surface.
 - [ ] T018 [US18] CONN-CLOUDFLARE-MCP-R017 Tunnel configuration tools.
 - [ ] T019 [US19] CONN-CLOUDFLARE-MCP-R018 Access application and policy tools.
+- [ ] T100 [US19] CONN-CLOUDFLARE-MCP-R018.1 Find the Access application and policies that cover a hostname.
+- [ ] T101 [US19] CONN-CLOUDFLARE-MCP-R018.2 Read the include rules of an Access policy.
+- [ ] T102 [US19] CONN-CLOUDFLARE-MCP-R018.3 Grant a person access by adding one email to an Access policy.
+- [ ] T103 [US19] CONN-CLOUDFLARE-MCP-R018.4 Revoke a person's access by removing one email, and end their sessions.
+- [ ] T104 [US19] CONN-CLOUDFLARE-MCP-R018.5 A missing Access permission is a typed refusal, and a probe reports it without writing.
 - [ ] T020 [US20] CONN-CLOUDFLARE-MCP-R019 WAF and rate-limit rule tools.
 - [ ] T021 [US21] CONN-CLOUDFLARE-MCP-R020 Turnstile widget tools.
 - [ ] T022 [US22] CONN-CLOUDFLARE-MCP-R021 Edge facades share the write guards.
