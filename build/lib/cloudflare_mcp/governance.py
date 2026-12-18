@@ -9,6 +9,7 @@ without the credential.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -62,11 +63,15 @@ WRITE_VERBS = (
     "replace",
     "rotate",
     "publish",
+    "grant",
+    "revoke",
 )
 #: Arguments that name a scope checked against the allow list.
 SCOPE_ARGUMENTS: tuple[str, ...] = ("zone_id", "account_id")
 ALLOWED_SCOPES_SETTING = "CLOUDFLARE_ALLOWED_SCOPES"
 TOKEN_ENV = "CLOUDFLARE_TOKEN"
+#: Personal addresses reach the audit log as hashes.
+_HASHED_ARGUMENTS = ("email", "emails")
 _SECRET_WORDS = ("token", "secret", "password", "key", "authorization")
 
 
@@ -75,7 +80,10 @@ def is_write(name: str, annotations: Any = None) -> bool:
     if annotations is not None and getattr(annotations, "readOnlyHint", None) is True:
         return False
     bare = name.removeprefix(f"{NAMESPACE}_").removeprefix(f"{PREFIX}_")
-    return bare.split("_", 1)[0] in WRITE_VERBS
+    parts = bare.split("_")
+    # Access tools read ``access_<verb>_...``: the verb follows the group word.
+    verb = parts[1] if parts[0] == "access" and len(parts) > 1 else parts[0]
+    return verb in WRITE_VERBS
 
 
 def _refusal(code: str, detail: str) -> ToolResult:
@@ -88,11 +96,21 @@ def _allowed_scopes() -> frozenset[str]:
     return frozenset(part.strip() for part in raw.split(",") if part.strip())
 
 
+def _hashed(value: Any) -> Any:
+    if isinstance(value, list):
+        return [_hashed(item) for item in value]
+    return (
+        "sha256:" + hashlib.sha256(str(value).strip().lower().encode()).hexdigest()[:12]
+    )
+
+
 def _redacted(arguments: dict[str, Any]) -> dict[str, Any]:
     return {
         key: (
             "<redacted>"
             if any(word in key.lower() for word in _SECRET_WORDS)
+            else _hashed(value)
+            if key in _HASHED_ARGUMENTS
             else value
         )
         for key, value in sorted(arguments.items())

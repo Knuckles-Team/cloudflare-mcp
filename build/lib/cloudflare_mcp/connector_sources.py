@@ -13,4 +13,32 @@ SOURCES = (
         record_type="identity",
         id_field="id",
     ),
+    source_meta(
+        tool="edge_list_zones",
+        source_id="cloudflare-zones",
+        record_type="CloudflareOperation",
+        id_field="id",
+        records_path="result",
+        title_field="name",
+        description="The zones of the account, followed by the DNS record source.",
+    ),
+    source_meta(
+        tool="edge_list_dns_records",
+        source_id="cloudflare-dns-records",
+        record_type="CloudflareOperation",
+        id_field="id",
+        records_path="result",
+        title_field="name",
+        text_field="content",
+        description="The DNS and proxy records of each zone.",
+        for_each={"source": "cloudflare-zones", "argument": "zone_id", "field": "id"},
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "name",
+                "contract": "network-edge-link",
+                "role": "peer",
+            }
+        ],
+    ),
 )

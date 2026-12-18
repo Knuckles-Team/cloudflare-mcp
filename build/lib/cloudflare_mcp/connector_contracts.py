@@ -894,6 +894,121 @@ CONTRACTS = (
                     Refusal("UPSTREAM_ERROR", "the provider returned an error"),
                 ),
             ),
+            ToolStep(
+                "edge_access_find_for_hostname",
+                ("account_id", "hostname"),
+                ("result",),
+                (
+                    Refusal(
+                        "ACCESS_NO_APPLICATION",
+                        "no Access application covers the hostname",
+                    ),
+                    Refusal(
+                        "INVALID_HOSTNAME",
+                        "the hostname is not a valid hostname",
+                    ),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal("UPSTREAM_ERROR", "the provider returned an error"),
+                ),
+            ),
+            ToolStep(
+                "edge_access_get_policy_rules",
+                ("account_id", "policy_id", "policy_name"),
+                ("result",),
+                (
+                    Refusal(
+                        "ACCESS_POLICY_NOT_FOUND",
+                        "no Access policy matches the id or name",
+                    ),
+                    Refusal(
+                        "ACCESS_POLICY_AMBIGUOUS",
+                        "more than one Access policy matches the id or name",
+                    ),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal("UPSTREAM_ERROR", "the provider returned an error"),
+                ),
+            ),
+            ToolStep(
+                "edge_access_grant",
+                (
+                    "account_id",
+                    "emails",
+                    "hostnames",
+                    "requested_hostnames",
+                ),
+                ("result",),
+                (
+                    Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal(
+                        "ACCESS_INCLUDE_NOT_EXPLICIT",
+                        "an include must be one explicit email address",
+                    ),
+                    Refusal(
+                        "INVALID_HOSTNAME", "the hostname is not one explicit host"
+                    ),
+                    Refusal(
+                        "ACCESS_HOSTNAME_NOT_REQUESTED",
+                        "a hostname is outside the requested list",
+                    ),
+                    Refusal(
+                        "ACCESS_APP_NOT_OWNED",
+                        "the application was not created by this connector",
+                    ),
+                    Refusal(
+                        "ACCESS_READBACK_MISMATCH",
+                        "the application does not match the request",
+                    ),
+                    Refusal("UPSTREAM_ERROR", "the provider returned an error"),
+                ),
+            ),
+            ToolStep(
+                "edge_access_revoke",
+                (
+                    "account_id",
+                    "email",
+                ),
+                ("result",),
+                (
+                    Refusal("WRITE_NOT_APPROVED", "a write was not approved"),
+                    Refusal(
+                        "SCOPE_NOT_ALLOWED",
+                        "the zone or account is outside the allow list",
+                    ),
+                    Refusal(
+                        "INVALID_ARGUMENT",
+                        "an argument failed its check before any request",
+                    ),
+                    Refusal("INVALID_EMAIL", "the email is not an address"),
+                    Refusal("ACCESS_NO_APPLICATION", "no application has that id"),
+                    Refusal(
+                        "ACCESS_APP_NOT_OWNED",
+                        "the application was not created by this connector",
+                    ),
+                    Refusal("UPSTREAM_ERROR", "the provider returned an error"),
+                ),
+            ),
         ),
         "List and read Access applications, policies and service tokens, then change them with approval.",
     ),
@@ -1443,6 +1558,10 @@ LINKS = (
             "edge_update_access_policy",
             "edge_delete_access_policy",
             "edge_list_access_service_tokens",
+            "edge_access_find_for_hostname",
+            "edge_access_get_policy_rules",
+            "edge_access_grant",
+            "edge_access_revoke",
         ),
         prompts=("cloudflare-operator", "cloudflare-zone-administrator"),
         skills=("cloudflare-operations",),
