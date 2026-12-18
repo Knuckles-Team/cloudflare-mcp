@@ -33,3 +33,4 @@ Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requireme
 - [ ] T029 [US1] CONN-CLOUDFLARE-MCP-R028 Cloudflare zone administrator agent: keep DNS, TLS and email routing of public zones correct.
 - [ ] T030 [US1] CONN-CLOUDFLARE-MCP-R029 The connector declares what it provides to the core.
 - [ ] T031 [US1] CONN-CLOUDFLARE-MCP-R030 Every hand-written tool states its effect: read, write or destructive.
+- [ ] T032 [US1] CONN-CLOUDFLARE-MCP-R031 A destructive tool runs only on an approval for that call.

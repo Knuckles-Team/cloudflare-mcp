@@ -154,6 +154,10 @@ class GovernanceMiddleware(Middleware):
         try:
             result = await call_next(context)
         except UPSTREAM_FAILURES as error:
+            if str(error).startswith("approval_"):
+                # The SDK approval gate's own refusal (unbound, spent, expired ...):
+                # its typed code is the answer, not an upstream failure.
+                raise
             return _refusal(_failure_code(error), type(error).__name__)
         if write:
             caller = getattr(context.fastmcp_context, "client_id", None)

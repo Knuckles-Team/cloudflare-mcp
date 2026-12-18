@@ -112,7 +112,7 @@ def test_edge_write_tools_use_the_shared_guards_and_account_scope(monkeypatch):
     api = FakeCloudflare()
 
     async def scenario(client):
-        from edge_fixture import APPROVED
+        from edge_fixture import approved
 
         tool = "edge_delete_tunnel_ingress"
         names = {t.name for t in await client.list_tools()}
@@ -122,15 +122,16 @@ def test_edge_write_tools_use_the_shared_guards_and_account_scope(monkeypatch):
             "edge_set_tls_mode", {"zone_id": ZONE, "mode": "full"}, raise_on_error=False
         )
         # a foreign account is refused before any request
+        arguments = {
+            "account_id": "acct-other",
+            "email": "a@example.test",
+            "confirm": True,
+        }
         foreign = payload(
             await client.call_tool(
                 "edge_create_email_routing_destination",
-                {
-                    "account_id": "acct-other",
-                    "email": "a@example.test",
-                    "confirm": True,
-                },
-                meta=APPROVED,
+                arguments,
+                meta=approved("edge_create_email_routing_destination", arguments),
             )
         )
         # an upstream failure becomes a typed code
@@ -147,3 +148,37 @@ def test_edge_write_tools_use_the_shared_guards_and_account_scope(monkeypatch):
     assert foreign["code"] == governance.SCOPE_NOT_ALLOWED
     assert api.writes() == []
     assert ACCOUNT  # the allowed account is the fixture default
+
+
+@pytest.mark.spec("CONN-CLOUDFLARE-MCP-R031")
+def test_a_destructive_edge_tool_runs_only_on_an_approval_for_that_call(monkeypatch):
+    from edge_fixture import ZONE, FakeCloudflare, approved, call_sync
+    from fastmcp.exceptions import ToolError
+    from mcp.shared.exceptions import MCPError
+
+    api = FakeCloudflare()
+    tool = "edge_set_tls_mode"
+    arguments = {"zone_id": ZONE, "mode": "strict", "confirm": True}
+
+    async def scenario(client):
+        refusals = {}
+        for label, meta in (
+            ("none", None),
+            ("other", approved(tool, {"zone_id": ZONE, "mode": "off"})),
+        ):
+            with pytest.raises((ToolError, MCPError)) as refused:
+                await client.call_tool(tool, arguments, meta=meta)
+            refusals[label] = str(refused.value)
+        writes_before = list(api.writes())
+        meta = approved(tool, arguments)
+        await client.call_tool(tool, arguments, meta=meta)
+        with pytest.raises((ToolError, MCPError)) as spent:
+            await client.call_tool(tool, arguments, meta=meta)
+        return refusals, writes_before, str(spent.value)
+
+    refusals, writes_before, spent = call_sync(monkeypatch, api, scenario)
+    assert "approval_required" in refusals["none"]
+    assert "approval_unbound" in refusals["other"]
+    assert writes_before == []
+    assert len(api.writes()) == 1
+    assert "approval_spent" in spent

@@ -16,11 +16,10 @@ import socket
 from typing import Any, Self
 
 from fastmcp import Client, FastMCP
+from scion_sdk.testing.approval import issue_approval
 
 ZONE = "zone-1"
 ACCOUNT = "acct-1"
-#: The arbora approval reference a served destructive call carries.
-APPROVED = {"arbora/approval_ref": "approval:1"}
 REQUEST = re.compile(r"cloudflare\.request\((\{.*\})\)\s*$", re.DOTALL)
 
 
@@ -201,6 +200,11 @@ def call_sync(monkeypatch, api, scenario, **kwargs):
     return asyncio.run(run())
 
 
+def approved(tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    """The request metadata that carries the SDK test approval for exactly this call."""
+    return {"arbora/approval_ref": issue_approval(tool, arguments)}
+
+
 def confirmed(arguments: dict[str, Any]) -> dict[str, Any]:
     """Arguments with the explicit write confirmation of a client that cannot be asked."""
     return {**arguments, "confirm": True}
@@ -213,7 +217,7 @@ async def call(client: Any, name: str, arguments: dict[str, Any] | None = None) 
     arguments = dict(arguments or {})
     if is_write(name):
         arguments["confirm"] = True
-        return await client.call_tool(name, arguments, meta=APPROVED)
+        return await client.call_tool(name, arguments, meta=approved(name, arguments))
     return await client.call_tool(name, arguments)
 
 
