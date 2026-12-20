@@ -1,0 +1,1 @@
+# Empty on purpose: shields lane checkouts from a stray parent pyproject in /var/tmp, so ruff uses its defaults as in CI.
