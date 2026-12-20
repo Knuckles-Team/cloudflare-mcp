@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: cloudflare-mcp
+Version: 0.1.0
+Summary: MCP connector for Cloudflare.
+License: MIT
+Requires-Python: <3.15,>=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: scion-sdk[mcp]<0.9,>=0.8.2
+Provides-Extra: test
+Requires-Dist: pytest>=9.1.1; extra == "test"
+
+# cloudflare-mcp
+
+MCP connector for Cloudflare. The SDK serves everything over MCP: tools, prompts,
+skills, ontology resources and the data-source declaration (`connector://resources`).
+
+    pip install cloudflare-mcp
+    cloudflare-mcp --transport stdio
+
+Wraps the provider's MCP server. Settings: `CLOUDFLARE_UPSTREAM_URL`, `CLOUDFLARE_TOKEN`, `CLOUDFLARE_ALLOWED_SCOPES`.
