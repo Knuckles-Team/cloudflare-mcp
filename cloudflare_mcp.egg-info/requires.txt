@@ -1,0 +1,4 @@
+scion-sdk[mcp]<0.12,>=0.11.0
+
+[test]
+pytest>=9.1.1

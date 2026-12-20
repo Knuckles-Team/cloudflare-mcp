@@ -34,7 +34,11 @@ UPSTREAM_TOOLS = (
         "cloudflare",
         "search",
         "Write JavaScript to query spec.paths and find endpoints",
-        {"type": "object", "properties": {"code": _CODE, "truncate": _TRUNCATE}, "required": ["code"]},
+        {
+            "type": "object",
+            "properties": {"code": _CODE, "truncate": _TRUNCATE},
+            "required": ["code"],
+        },
         False,
     ),
     UpstreamTool(
@@ -45,7 +49,10 @@ UPSTREAM_TOOLS = (
             "type": "object",
             "properties": {
                 "code": _CODE,
-                "account_id": {"type": "string", "description": "Account id; omitted with an account token."},
+                "account_id": {
+                    "type": "string",
+                    "description": "Account id; omitted with an account token.",
+                },
                 "truncate": _TRUNCATE,
             },
             "required": ["code"],
@@ -121,4 +128,10 @@ LOCATIONS = (
     ),
 )
 
-ROLES = (BusinessRole("zone-administrator", ("operate-cloudflare",), "Runs DNS, TLS and email routing for public zones."),)
+ROLES = (
+    BusinessRole(
+        "zone-administrator",
+        ("operate-cloudflare",),
+        "Runs DNS, TLS and email routing for public zones.",
+    ),
+)
