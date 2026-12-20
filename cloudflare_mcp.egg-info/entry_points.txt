@@ -1,0 +1,6 @@
+[console_scripts]
+cloudflare-mcp = scion_sdk.cli:serve
+cloudflare-mcp-probe = cloudflare_mcp.probe:main
+
+[scion_sdk.connector]
+cloudflare-mcp = cloudflare_mcp:connector
